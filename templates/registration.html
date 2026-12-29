@@ -1,0 +1,152 @@
+<html>
+<head>
+    <title>Event Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f0fe;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #3333cc;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 18px;
+            box-sizing: border-box;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e0ffe0;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+            color: green;
+        }
+
+        #result h3 {
+            color: green;
+        }
+
+        #result p {
+            color: green;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Event Registration Form</h2>
+
+        <form id="myForm">
+
+            <label>Name:</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email:</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="phone"
+                   placeholder="Enter phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Select Event:</label>
+            <select id="event" required>
+                <option value="">-- Select an Event --</option>
+                <option>DevOps Workshop</option>
+                <option>Cloud Computing Workshop</option>
+                <option>AI & ML Workshop</option>
+                <option>Web Development Workshop</option>
+                <option>Cybersecurity Workshop</option>
+            </select>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+        <div id="result">
+
+            <h3>Registration Successful!</h3>
+
+            <p>Name: <span id="rname"></span></p>
+
+            <p>Email: <span id="remail"></span></p>
+
+            <p>Phone Number: <span id="rphone"></span></p>
+
+            <p>Selected Event: <span id="revent"></span></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("myForm").onsubmit = function(e) {
+
+            e.preventDefault();
+
+            document.getElementById("rname").innerText =
+                document.getElementById("name").value;
+
+            document.getElementById("remail").innerText =
+                document.getElementById("email").value;
+
+            document.getElementById("rphone").innerText =
+                document.getElementById("phone").value;
+
+            document.getElementById("revent").innerText =
+                document.getElementById("event").value;
+
+            document.getElementById("result").style.display = "block";
+
+        };
+
+    </script>
+
+</body>
+</html>
